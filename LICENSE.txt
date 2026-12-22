@@ -1,0 +1,15 @@
+﻿XENR TWEAKS - END USER LICENSE
+Copyright (c) 2026 veNoz-Z. All rights reserved.
+
+1. You may download and use Xenr Tweaks free of charge on computers you own or are allowed to manage.
+2. You may not sell, rent, re-upload, redistribute, modify, decompile or extract the software or its
+   script, or present it as your own, without written permission, except where the law allows it anyway.
+   Share the official download link instead of the file.
+3. The software changes Windows settings, services and files. It is provided "AS IS", without warranty
+   of any kind. You use it at your own risk and should back up important data first.
+4. To the fullest extent permitted by law, the author is not liable for data loss, system damage,
+   loss of performance or any other damage arising from its use.
+5. This license ends if you break its terms.
+6. Xenr Tweaks is not affiliated with or endorsed by Microsoft, NVIDIA, AMD or Intel.
+
+Contact: cyroisp.xx@proton.me
