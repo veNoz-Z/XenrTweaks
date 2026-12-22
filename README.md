@@ -1,5 +1,5 @@
 ﻿XENR TWEAKS - Windows gaming optimizer (Windows 10 / 11)
-By veNoz-Z. Official download: [x]
+By veNoz-Z. Official download:https://github.com/veNoz-Z/XenrTweaks
 
 START
 1. Run XenrTweaks.exe and accept the administrator prompt.
@@ -21,5 +21,5 @@ PRIVACY
 The app has no telemetry and does not upload your data. It keeps backups and a log in
 C:\ProgramData\XenrTweaks. Read a bug report before you send it.
 
-No performance gain is guaranteed. See LICENSE.txt.
+No performance gain is guaranteed. See LICENSE.txt .
 Problems: cyroisp.xx@proton.me
