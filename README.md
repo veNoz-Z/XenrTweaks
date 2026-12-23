@@ -1,5 +1,7 @@
 # XENR TWEAKS - Windows gaming optimizer (Windows 10 / 11)
 
+Xner Tweaks is a PowerShell-based Windows optimization and system utility suite featuring a WPF graphical interface and
+
 By veNoz-Z.  
 Official download: https://github.com/veNoz-Z/XenrTweaks/releases/tag/v1.0.0
 
