@@ -1,7 +1,7 @@
 # XENR TWEAKS - Windows gaming optimizer (Windows 10 / 11)
 
 By veNoz-Z.  
-Official download: https://github.com/veNoz-Z/XenrTweaks/releases/tag/v1.0.0
+Official download: https://github.com/veNoz-Z/XenrTweaks/releases/tag/v1.0.1
 
 ## START
 
