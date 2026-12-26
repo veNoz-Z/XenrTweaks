@@ -1,0 +1,44 @@
+
+name: Discord Release Announcement
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send Discord announcement
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          VERSION: ${{ github.event.release.tag_name }}
+          TITLE: ${{ github.event.release.name }}
+          URL: ${{ github.event.release.html_url }}
+          NOTES: ${{ github.event.release.body }}
+        run: |
+          PAYLOAD=$(jq -n \
+            --arg title "$TITLE" \
+            --arg version "$VERSION" \
+            --arg url "$URL" \
+            --arg notes "$NOTES" \
+            '{
+              embeds: [{
+                title: ("Xner Tweaks - " + $title),
+                description: $notes,
+                url: $url,
+                color: 5793266,
+                fields: [{
+                  name: "Version",
+                  value: $version,
+                  inline: true
+                }],
+                footer: {
+                  text: "Xner Tweaks Updates"
+                }
+              }]
+            }')
+
+          curl -fsS -H "Content-Type: application/json" \
+            -d "$PAYLOAD" "$WEBHOOK"
