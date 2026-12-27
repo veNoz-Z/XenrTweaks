@@ -1,13 +1,16 @@
-
 name: Discord Release Announcement
 
 on:
   release:
     types: [published]
 
+permissions: {}
+
 jobs:
   announce:
+    if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Send Discord announcement
@@ -18,27 +21,34 @@ jobs:
           URL: ${{ github.event.release.html_url }}
           NOTES: ${{ github.event.release.body }}
         run: |
+          if [ -z "$WEBHOOK" ]; then
+            echo "::error::The DISCORD_WEBHOOK_URL secret is missing"
+            exit 1
+          fi
+
           PAYLOAD=$(jq -n \
             --arg title "$TITLE" \
             --arg version "$VERSION" \
             --arg url "$URL" \
             --arg notes "$NOTES" \
-            '{
+            '($notes | gsub("\r"; "")) as $text
+            | {
+              allowed_mentions: { parse: [] },
               embeds: [{
-                title: ("Xner Tweaks - " + $title),
-                description: $notes,
+                title: ((if $title == "" then "Xenr Tweaks " + $version else $title end)[0:256]),
                 url: $url,
+                description: (if ($text | length) > 4000
+                              then $text[0:4000] + "\n…"
+                              else $text end),
                 color: 5793266,
-                fields: [{
-                  name: "Version",
-                  value: $version,
-                  inline: true
-                }],
-                footer: {
-                  text: "Xner Tweaks Updates"
-                }
+                fields: [
+                  { name: "Version", value: $version, inline: true },
+                  { name: "Download", value: ("[Get it on GitHub](" + $url + ")"), inline: true }
+                ],
+                footer: { text: "Xenr Tweaks Updates" },
+                timestamp: (now | todate)
               }]
             }')
 
-          curl -fsS -H "Content-Type: application/json" \
+          curl -fsS --retry 3 -H "Content-Type: application/json" \
             -d "$PAYLOAD" "$WEBHOOK"
