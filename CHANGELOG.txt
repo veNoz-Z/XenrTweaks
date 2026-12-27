@@ -1,3 +1,17 @@
+1.3.0
+- Recommended for this PC, with a reason for each tweak; presets let you untick tweaks.
+- Summary after applying several tweaks, with Undo.
+- Warning when applied tweaks were turned back off.
+- Shorter tweak cards (click for details) and a "Safe only" filter.
+- Update check, before and after report, disk space view, three-step first-run guide.
+
+1.2.0
+- Removed the game launcher.
+- New Startup apps page.
+- Option to show only the tweaks that are off.
+- Balanced and Competitive presets include the new tweaks (Risky ones are never in a preset).
+- New tweaks: CPU core parking, CPU boost mode, PCIe and Wi-Fi power saving, VBS, Spectre/Meltdown protections.
+
 1.1.0
 - Dashboard warns when your screen runs below its highest refresh rate, with a one-click fix that reverts
   by itself unless you keep it.
