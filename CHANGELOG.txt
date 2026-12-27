@@ -9,10 +9,8 @@
 - Press Scan games once; after that games are found automatically.
 - The launcher never changes game files or opens the game's process.
 - New dashboard gauges for CPU, RAM and GPU (with video memory), updated every second, green / amber / red.
-- Only one copy of the app can run at a time.
 - Added a game ban / anti-cheat disclaimer.
 - Fixed: Undo could miss items added when a tweak was applied again.
-- Fixed: the app name was missing in the Undo all message.
 
 1.0.1
 - Fixed: CPU usage stuck at 0% on some PCs.
