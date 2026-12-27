@@ -1,0 +1,26 @@
+1.1.0
+- Dashboard warns when your screen runs below its highest refresh rate, with a one-click fix that reverts
+  by itself unless you keep it.
+- New Games page: finds Steam, Epic and Riot games automatically, or add your own.
+- Optional boost while playing: High performance power plan (desktops), search indexing and SysMain paused.
+  Everything is put back after you close the game.
+- 9 new tweaks: notifications, update restarts and drivers, shutdown, startup apps, maintenance, AutoPlay, clipboard, MPO,
+  windowed game optimizations.
+- Press Scan games once; after that games are found automatically.
+- The launcher never changes game files or opens the game's process.
+- New dashboard gauges for CPU, RAM and GPU (with video memory), updated every second, green / amber / red.
+- Only one copy of the app can run at a time.
+- Added a game ban / anti-cheat disclaimer.
+- Fixed: Undo could miss items added when a tweak was applied again.
+- Fixed: the app name was missing in the Undo all message.
+
+1.0.1
+- Fixed: CPU usage stuck at 0% on some PCs.
+- Fixed: restore point wrongly reported as failed, or System Protection as off.
+- Fixed: Deep Clean could follow folder links and delete files outside the junk folders.
+- Fixed: Undo could set a Manual service to Automatic.
+- Fixed: restore point failed for Windows user folders with an apostrophe.
+- Better error details when a restore point or Undo fails.
+
+1.0.0
+- First public version: tweaks with per-tweak undo, presets, Deep Clean, Debloater, DNS and repair tools.
