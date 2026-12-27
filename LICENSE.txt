@@ -1,15 +1,53 @@
-﻿XENR TWEAKS - END USER LICENSE
+XENR TWEAKS - END USER LICENSE
 Copyright (c) 2026 veNoz-Z. All rights reserved.
 
-1. You may download and use Xenr Tweaks free of charge on computers you own or are allowed to manage.
-2. You may not sell, rent, re-upload, redistribute, modify, decompile or extract the software or its
-   script, or present it as your own, without written permission, except where the law allows it anyway.
-   Share the official download link instead of the file.
-3. The software changes Windows settings, services and files. It is provided "AS IS", without warranty
-   of any kind. You use it at your own risk and should back up important data first.
-4. To the fullest extent permitted by law, the author is not liable for data loss, system damage,
-   loss of performance or any other damage arising from its use.
-5. This license ends if you break its terms.
-6. Xenr Tweaks is not affiliated with or endorsed by Microsoft, NVIDIA, AMD or Intel.
+By downloading or using Xenr Tweaks you agree to these terms. If you do not agree, do not use it.
+
+1. USE
+   You may download and use Xenr Tweaks free of charge on computers you own or are allowed to manage.
+
+2. WHAT YOU MAY NOT DO
+   Without written permission you may not sell, rent, re-upload, redistribute, modify, decompile or extract
+   the software or its script, or present it as your own, except where the law allows it anyway.
+   Share the official download link instead of the file:
+   https://github.com/veNoz-Z/XenrTweaks/releases
+
+3. CHANGES TO YOUR PC
+   The software changes Windows settings, services, power plans and files. Some options lower security or
+   turn off features. You are responsible for what you choose to apply. Back up important data first.
+   Deleted files and removed apps may not be recoverable.
+
+4. GAME LAUNCHER
+   The game launcher:
+   - reads the install records and shortcuts that Steam, Epic Games and Riot keep on your PC, to list games;
+   - starts a game through its own launcher or shortcut, and checks Windows' process list to see if it runs;
+   - does not add, change or delete game files or game settings files;
+   - does not inject code, hook, read or write game memory, or show an overlay;
+   - does not bypass or interfere with anti-cheat, DRM, sign-in or payment, and does not automate gameplay.
+   The optional boost changes only Windows (power plan and two services) and is undone after the game.
+   Other parts of the software change Windows settings, and Deep Clean can delete caches (such as graphics
+   shader caches and launcher web caches) that are rebuilt automatically.
+
+5. GAMES, ANTI-CHEAT AND ACCOUNTS
+   There is no guarantee that a game, launcher or anti-cheat system will accept this software or the changes
+   it makes. You must follow the rules of the games and services you use. The author is not responsible for
+   bans, suspensions, lost accounts or lost in-game items.
+
+6. NO WARRANTY
+   The software is provided "AS IS", without warranty of any kind. No performance gain is promised.
+
+7. LIMIT OF LIABILITY
+   To the fullest extent permitted by law, the author is not liable for data loss, system damage, loss of
+   performance, lost accounts or any other damage arising from the use of the software.
+   Nothing here removes rights or liability that the law does not allow to be removed.
+
+8. END OF LICENSE
+   This license ends if you break its terms. You must then stop using the software and delete your copies.
+   Undo your tweaks before deleting it.
+
+9. TRADEMARKS
+   Xenr Tweaks is not affiliated with or endorsed by Microsoft, NVIDIA, AMD, Intel, Valve (Steam),
+   Epic Games or Riot Games. Steam, Fortnite, VALORANT, League of Legends and all other product and game
+   names are trademarks of their owners and are used only to identify the games and launchers.
 
 Contact: cyroisp.xx@proton.me
