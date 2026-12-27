@@ -1,0 +1,59 @@
+name: Discord Changelog
+ 
+on:
+  push:
+    branches: [main]
+    paths: [CHANGELOG.txt]
+  workflow_dispatch:
+ 
+permissions: {}
+ 
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+ 
+    steps:
+      - name: Send the latest entry to Discord
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK_URL }}
+          RAW: https://raw.githubusercontent.com/${{ github.repository }}
+          NEW: ${{ github.sha }}
+          OLD: ${{ github.event.before }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then
+            echo "::error::The DISCORD_CHANGELOG_WEBHOOK_URL secret is missing"
+            exit 1
+          fi
+ 
+          curl -fsS --retry 3 "$RAW/$NEW/CHANGELOG.txt" | tr -d '\r' | sed '1s/^\xEF\xBB\xBF//' > new.txt
+          VERSION=$(grep -m1 -E '^[0-9]+\.[0-9]+\.[0-9]+' new.txt || true)
+          if [ -z "$VERSION" ]; then
+            echo "::error::No version line such as 1.4.0 found in CHANGELOG.txt"
+            exit 1
+          fi
+ 
+          # Stay quiet if the newest version was already there (typo fix, edit to an old entry)
+          if [ -n "$OLD" ]; then
+            PREVIOUS=$(curl -fsS "$RAW/$OLD/CHANGELOG.txt" | tr -d '\r' | sed '1s/^\xEF\xBB\xBF//' | grep -m1 -E '^[0-9]+\.[0-9]+\.[0-9]+' || true)
+            if [ "$VERSION" = "$PREVIOUS" ]; then
+              echo "No new version, nothing to send."
+              exit 0
+            fi
+          fi
+ 
+          # Keep only the lines between the first version line and the next one
+          NOTES=$(awk '/^[0-9]+\.[0-9]+\.[0-9]+/ { n++; next } n == 1' new.txt)
+ 
+          PAYLOAD=$(jq -n --arg version "$VERSION" --arg notes "$NOTES" '{
+            allowed_mentions: { parse: [] },
+            embeds: [{
+              title: ("Xenr Tweaks " + $version + " - Changelog"),
+              description: $notes[0:4000],
+              color: 5793266
+            }]
+          }')
+ 
+          curl -fsS --retry 3 -H "Content-Type: application/json" \
+            -d "$PAYLOAD" "$WEBHOOK"
+ 
