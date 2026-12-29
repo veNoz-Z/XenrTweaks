@@ -1,3 +1,6 @@
+1.3.1
+- Fixed an error on every start ("You cannot call a method on a null-valued expression") that also stopped the update check.
+
 1.3.0
 - Recommended for this PC, with a reason for each tweak; presets let you untick tweaks.
 - Summary after applying several tweaks, with Undo.
@@ -23,8 +26,10 @@
 - Press Scan games once; after that games are found automatically.
 - The launcher never changes game files or opens the game's process.
 - New dashboard gauges for CPU, RAM and GPU (with video memory), updated every second, green / amber / red.
+- Only one copy of the app can run at a time.
 - Added a game ban / anti-cheat disclaimer.
 - Fixed: Undo could miss items added when a tweak was applied again.
+- Fixed: the app name was missing in the Undo all message.
 
 1.0.1
 - Fixed: CPU usage stuck at 0% on some PCs.
