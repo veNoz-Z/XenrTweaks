@@ -2,7 +2,7 @@
 
 A free gaming optimizer for Windows 10 and 11. By veNoz-Z.
 
-**[Download version 1.3.0](https://github.com/veNoz-Z/XenrTweaks/releases/tag/v1.3.0)** (official link)
+**[Download version 1.3.1](https://github.com/veNoz-Z/XenrTweaks/releases/tag/v1.3.1)** (official link)
 
 ## What it does
 
